@@ -4,9 +4,10 @@ const router = express.Router();
 const {registerUser, loginUser, getusers, getuserbyId} = require("../controller/authController");
 const authmiddleware = require("../middleware/authmiddleware");
 const authorizedrole = require("../middleware/rolemiddleware");
+const limiter = require("../middleware/ratelimitmiddleware");
 
-router.post("/register", registerUser);
-router.post("/login", loginUser);
+router.post("/register", limiter, registerUser);
+router.post("/login", limiter, loginUser);
 router.get("/getusers", 
     authmiddleware,
     authorizedrole("admin"),

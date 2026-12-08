@@ -57,6 +57,7 @@ const registerUser = async(req,res) => {
 
 
      }
+     con
 
 
      const loginUser = async(req,res)=>
@@ -113,6 +114,38 @@ const registerUser = async(req,res) => {
             })
         }
      }
+
+    const updateProfile = async(req,res,next) => {
+        try{
+            const {name,email,age} = req.body;
+            const update={}
+            if(name !== undefined) update.name = name;
+            if(email !== undefined) update.email = email;
+            if(age !== undefined) update.age = age;
+
+            if(Object.keys(update).length === 0){
+                return res.status(400).json({
+                    success:false,
+                    message:"no new data to update"
+                })
+            }
+            const updateuser = await User.findByIdAndUpdate(req.user.id, update, {
+                new: true,
+                runValidators: true
+            }).select("-password");
+
+            res.status(200).json({
+                success: true,
+                message: "profile updated",
+                data: updateuser
+            });
+        } catch (error) {
+            res.status(500).json({
+                success: false,
+                message: error.message
+            });
+        }
+    }
 
 
 
