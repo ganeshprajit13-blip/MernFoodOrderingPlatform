@@ -7,7 +7,7 @@ const authmiddleware = async (req, res, next) => {
     
     const authheader = req.headers.authorization;
 
-    if(!authheader || !authheader.startsWith("Bearer ")){
+    if(!authheader || !authheader.startsWith("Bearer ")){ // bearer na enkitta valid jwt token irukkuh nu sollum
         return res.status(400).json({
             success: false,
             message: "Access denied, Token required"
@@ -41,7 +41,7 @@ const authmiddleware = async (req, res, next) => {
         if(error.name ==="TokenExpiredError" || error.name === "JsonWebTokenError"){
             return res.status(401).json({
                 success: false,
-                message: "Invalid or Expired Toked"
+                message: "Invalid or Expired Token"
             })
         }
         return res.status(500).json({

@@ -44,13 +44,6 @@ const registerUser = async(req, res) =>{
             })
         }
 
-        if(error.code === 11000){
-            return res.status(409).json({
-                success: false,
-                message: "Email already exists"
-            })
-        }
-
         res.status(500).json({
             success: false,
             message: "Registraiton failed",
